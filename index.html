@@ -8,305 +8,210 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --blue:#2b57c9;
-    --blue-deep:#1d3f96;
-    --green:#69b96d;
-    --green-deep:#3e8e47;
-    --green-card:#7cc57f;
-    --cream:#fffdf2;
-    --paper:#f6f1dd;
-    --ink:#27403a;
-    --gold:#f2b53c;
-    --shadow:0 10px 24px rgba(39,64,58,.18);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Patrick Hand', cursive;
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 15% 20%, rgba(105,185,109,.10), transparent 40%),
-      radial-gradient(circle at 85% 75%, rgba(43,87,201,.08), transparent 45%),
-      var(--cream);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.marker{font-family:'Gochi Hand', cursive;font-weight:400;line-height:1.15}
-
-  /* ---------- NAV ---------- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:var(--cream);
-    border-bottom:4px solid var(--green);
-    box-shadow:0 3px 0 var(--blue);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:.55rem 1.2rem;gap:1rem;
-  }
-  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
-  .brand img{width:46px;height:46px;object-fit:contain;transform:rotate(-3deg)}
-  .brand span{font-family:'Gochi Hand',cursive;font-size:1.7rem;color:var(--blue);text-shadow:1px 1px 0 var(--green)}
-  nav ul{display:flex;gap:1.4rem;list-style:none;flex-wrap:wrap}
-  nav a.navlink{
-    color:var(--ink);text-decoration:none;font-size:1.15rem;position:relative;padding:.1rem .2rem;
-  }
-  nav a.navlink::after{
-    content:"";position:absolute;left:0;bottom:-2px;height:4px;width:0%;
-    background:var(--gold);border-radius:3px;transition:width .25s;
-  }
-  nav a.navlink:hover::after{width:100%}
-  .btn{
-    display:inline-block;font-family:'Gochi Hand',cursive;font-size:1.25rem;
-    background:var(--blue);color:#fff;text-decoration:none;border:none;cursor:pointer;
-    padding:.55rem 1.5rem;border-radius:14px 18px 12px 20px;
-    border:3px solid var(--blue-deep);
-    box-shadow:0 4px 0 var(--blue-deep);
-    transition:transform .15s, box-shadow .15s;
-  }
-  .btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 6px 0 var(--blue-deep)}
-  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blue-deep)}
-  .btn.green{background:var(--green-deep);border-color:#2c6b34;box-shadow:0 4px 0 #2c6b34}
-  .btn.green:hover{box-shadow:0 6px 0 #2c6b34}
-  .btn.green:active{box-shadow:0 1px 0 #2c6b34}
-
-  /* ---------- HERO ---------- */
-  header.hero{
-    text-align:center;padding:3.5rem 1rem 2.5rem;position:relative;
-  }
-  .hero .logo{
-    width:min(430px,80vw);height:auto;
-    filter:drop-shadow(0 14px 22px rgba(39,64,58,.25));
-    transform:rotate(-1.5deg);
-    animation:floaty 5s ease-in-out infinite;
-  }
-  @keyframes floaty{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-.5deg) translateY(-10px)}}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.2rem);color:var(--blue);margin:.6rem 0 .2rem}
-  .hero h1 .hl{
-    background:linear-gradient(transparent 62%, var(--gold) 62%, var(--gold) 92%, transparent 92%);
-    padding:0 .15em;
-  }
-  .hero p.tag{font-size:1.45rem;max-width:640px;margin:0 auto 1.4rem}
-  .squiggle{display:block;margin:.4rem auto 0;width:230px}
-  .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
-  .est-badge{
-    position:absolute;top:1.2rem;right:1.4rem;transform:rotate(8deg);
-    background:var(--gold);color:#5c3d05;font-family:'Gochi Hand',cursive;
-    padding:.35rem .9rem;border-radius:50% 46% 52% 48%;border:3px dashed #b57e14;font-size:1.05rem;
-  }
-  .doodle{position:absolute;font-size:2rem;opacity:.85;user-select:none;animation:spin 14s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* ---------- SECTIONS ---------- */
-  section{max-width:1020px;margin:0 auto;padding:3.2rem 1.2rem}
-  .sec-title{
-    text-align:center;font-size:clamp(2rem,4.5vw,2.9rem);color:var(--green-deep);margin-bottom:.4rem;
-  }
-  .sec-title .u{border-bottom:5px solid var(--gold);border-radius:3px}
-  .sec-sub{text-align:center;font-size:1.25rem;margin-bottom:2rem;color:#4a5d55}
-
-  /* taped paper card */
-  .paper-card{
-    background:var(--paper);
-    border:2px solid #e3d9b8;
-    border-radius:6px;
-    box-shadow:var(--shadow);
-    padding:2rem 2.2rem;position:relative;
-    transform:rotate(-.6deg);
-  }
-  .paper-card::before,.paper-card::after{
-    content:"";position:absolute;width:110px;height:30px;background:rgba(242,181,60,.55);
-    border-left:2px dashed rgba(255,255,255,.6);border-right:2px dashed rgba(255,255,255,.6);
-    top:-14px;
-  }
-  .paper-card::before{left:8%;transform:rotate(-6deg)}
-  .paper-card::after{right:8%;transform:rotate(5deg)}
-  .letter p{font-size:1.28rem;margin-bottom:1rem}
-  .sig{font-family:'Gochi Hand',cursive;font-size:1.6rem;color:var(--blue);transform:rotate(-2deg);display:inline-block}
-
-  /* program cards */
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
-  .card{
-    background:#fff;border:3px solid var(--green);border-radius:18px 22px 16px 24px;
-    padding:1.6rem 1.3rem;text-align:center;box-shadow:var(--shadow);
-    transition:transform .2s;
-  }
-  .card:nth-child(2n){border-color:var(--blue);transform:rotate(.8deg)}
-  .card:nth-child(2n+1){transform:rotate(-.8deg)}
-  .card:hover{transform:rotate(0) scale(1.04)}
-  .card .emo{font-size:2.6rem;display:block;margin-bottom:.4rem}
-  .card h3{font-size:1.55rem;color:var(--blue);margin-bottom:.3rem}
-  .card .ages{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:.05rem .8rem;font-size:1rem;margin-bottom:.5rem}
-  .card p{font-size:1.12rem}
-
-  /* day schedule */
-  .day{background:var(--green-card);border-radius:26px;padding:2.4rem 1.6rem;box-shadow:var(--shadow);border:3px dashed var(--green-deep)}
-  .day .sec-title{color:#fff;text-shadow:2px 2px 0 var(--green-deep)}
-  .day .sec-sub{color:#eafaea}
-  .sched{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:.9rem}
-  .slot{
-    display:flex;gap:1rem;align-items:center;background:var(--cream);
-    border-radius:14px 18px 12px 20px;padding:.7rem 1.1rem;border:2px solid #d9cfae;
-  }
-  .slot time{font-family:'Gochi Hand',cursive;color:var(--blue);font-size:1.25rem;min-width:96px}
-  .slot span{font-size:1.15rem}
-
-  /* why list */
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;max-width:820px;margin:0 auto}
-  .why div{
-    background:#fff;border-left:8px solid var(--gold);border-radius:10px;
-    padding:.9rem 1.1rem;font-size:1.2rem;box-shadow:var(--shadow);
-  }
-
-  /* enroll */
-  .enroll{
-    text-align:center;background:var(--blue);color:#fff;border-radius:30px;
-    padding:3rem 1.5rem;box-shadow:var(--shadow);border:4px dashed var(--gold);
-    position:relative;overflow:hidden;
-  }
-  .enroll h2{color:#fff;font-size:clamp(2.1rem,5vw,3rem)}
-  .enroll p{font-size:1.3rem;max-width:560px;margin:.6rem auto 1.4rem;color:#dfe8ff}
-  .enroll .btn{background:var(--gold);color:#5c3d05;border-color:#b57e14;box-shadow:0 4px 0 #b57e14;font-size:1.4rem}
-  .enroll .btn:hover{box-shadow:0 6px 0 #b57e14}
-  .star{position:absolute;color:var(--gold);font-size:1.6rem;opacity:.7}
-
-  footer{
-    text-align:center;padding:2.2rem 1rem 2.6rem;margin-top:2rem;
-    border-top:4px solid var(--green);box-shadow:0 -3px 0 var(--blue);
-    background:var(--cream);font-size:1.1rem;
-  }
-  footer .marker{color:var(--blue);font-size:1.5rem}
-  footer small{display:block;margin-top:.4rem;color:#6c7d74}
-
-  @media (max-width:640px){
-    nav ul{display:none}
-    .est-badge{position:static;display:inline-block;margin-bottom:1rem;transform:rotate(3deg)}
-    header.hero{padding-top:2rem}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav>
-  <a class="brand" href="#top">
-    <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo">
-    <span>The Zone</span>
+<div class="shapes" aria-hidden="true">
+  <span class="shape star s1"></span><span class="shape dot s2"></span>
+  <span class="shape star s3"></span><span class="shape dot s4"></span>
+  <span class="shape star s5"></span><span class="shape dot s6"></span>
+  <span class="shape star s7"></span>
+</div>
+<div class="weather-bar" id="weatherBar" role="status">
+  <span>🎉 <strong>Enrollment is OPEN!</strong> Spots are open in every program right now.
+  Apply today on the <a href="enroll.html">Enroll page</a>!</span>
+  <button class="wb-close" id="wbClose" aria-label="Dismiss enrollment announcement">×</button>
+</div>
+<header class="site-header" id="top">
+  <a class="brand" href="index.html">
+    <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="brand-logo">
+    <span class="brand-name">The Zone<br><em>child care &amp; daycare</em></span>
   </a>
-  <ul>
-    <li><a class="navlink" href="#about">About</a></li>
-    <li><a class="navlink" href="#programs">Programs</a></li>
-    <li><a class="navlink" href="#day">A Day in The Zone</a></li>
-    <li><a class="navlink" href="#why">Why Us</a></li>
-  </ul>
-  <a class="btn green" href="#enroll">Enroll!</a>
-</nav>
-
-<header class="hero" id="top">
-  <span class="est-badge">EST. 2026</span>
-  <span class="doodle" style="top:8%;left:6%">✏️</span>
-  <span class="doodle" style="bottom:14%;right:7%;animation-direction:reverse">🖍️</span>
-  <img class="logo" src="assets/zone-logo.webp" alt="The Zone - hand-drawn sign, blue marker letters on a green card">
-  <h1>Get in <span class="hl">The Zone!</span></h1>
-  <svg class="squiggle" viewBox="0 0 230 18" aria-hidden="true">
-    <path d="M4 12 Q 24 4, 44 11 T 84 11 T 124 11 T 164 11 T 224 10" fill="none" stroke="#2b57c9" stroke-width="6" stroke-linecap="round"/>
-  </svg>
-  <p class="tag">Child care &amp; daycare with big energy and bigger imaginations. Green card, blue marker, and a whole lot of play - that's The Zone way.</p>
-  <div class="cta-row">
-    <a class="btn" href="#enroll">Enroll Now</a>
-    <a class="btn green" href="#programs">See The Programs</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html" class=active>Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a>
+    <a href="enroll.html" class="nav-cta">Enroll</a>
+  </nav>
+  <div class="hdr-btns">
+    <button class="allmenu-btn" id="bigMenuBtn" aria-label="Open full site menu">☰ Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<section id="about">
-  <h2 class="sec-title"><span class="u">A big welcome from The Zone</span></h2>
-  <p class="sec-sub">Whether it's your first drop-off or your five-hundredth pickup...</p>
-  <div class="paper-card letter">
-    <p>Hi there, and welcome to The Zone! Around here, sneakers get squeaky, block towers get tall, and every single kid is the main character of their own day.</p>
-    <p>We keep things simple: safe rooms, happy kids, kind grown-ups, and a sign on the door we drew ourselves - because The Zone is the kind of place where the best things are still made by hand.</p>
-    <p>Come play, come learn, come nap like a champion. The door (and the sign) is always here.</p>
-    <p class="sig">- The Zone Crew 🖍️</p>
-  </div>
-</section>
-
-<section id="programs">
-  <h2 class="sec-title"><span class="u">Programs for every kid</span></h2>
-  <p class="sec-sub">Pick your zone. Every one comes with snacks, stories, and supervised silliness.</p>
-  <div class="cards">
-    <div class="card">
-      <span class="emo">🧸</span>
-      <h3>Little Zone</h3>
-      <span class="ages">Ages 2-3</span>
-      <p>Soft play, first friends, tiny masterpieces, and the world's most dramatic peekaboo tournaments.</p>
+<div class="big-menu" id="bigMenu" aria-hidden="true">
+  <div class="big-menu-card">
+    <button class="big-menu-close" id="bigMenuClose" aria-label="Close menu">×</button>
+    <div class="bm-head">
+      <img src="assets/zone-logo.webp" alt="" class="bm-logo">
+      <p>Every page, one happy menu 🖍️</p>
     </div>
-    <div class="card">
-      <span class="emo">🎨</span>
-      <h3>Big Zone</h3>
-      <span class="ages">Ages 4-5</span>
-      <p>Pre-K prep the fun way: letters, numbers, show-and-tell, and glitter. So much glitter.</p>
-    </div>
-    <div class="card">
-      <span class="emo">🚀</span>
-      <h3>After School Zone</h3>
-      <span class="ages">Ages 6-10</span>
-      <p>Homework help first, then games, clubs, and playground championships until pickup.</p>
-    </div>
-    <div class="card">
-      <span class="emo">☀️</span>
-      <h3>Summer Zone</h3>
-      <span class="ages">Ages 4-10</span>
-      <p>Water days, field games, popsicle economics, and the annual cardboard-box fort contest.</p>
+    <div class="big-menu-grid">
+      <div class="bm-group">
+        <h4>Discover</h4>
+        <ul>
+        <li><a href="index.html">Home &amp; Welcome</a></li>
+        <li><a href="index.html#about">About The Zone</a></li>
+        <li><a href="index.html#programs">Programs</a></li>
+        <li><a href="index.html#why">Why Families Pick Us</a></li>
+        </ul>
+      </div>
+      <div class="bm-group">
+        <h4>Join Us</h4>
+        <ul>
+        <li><a href="enroll.html">Enrollment Application</a></li>
+        <li><a href="enroll.html#status">Application Status</a></li>
+        </ul>
+      </div>
     </div>
   </div>
-</section>
+</div>
+<main>
 
-<section id="day">
-  <div class="day">
-    <h2 class="sec-title">A Day in The Zone</h2>
-    <p class="sec-sub">Roughly. Snack time is never negotiable.</p>
-    <div class="sched">
-      <div class="slot"><time>7:30 AM</time><span>Drop-off &amp; free play - ease into the day</span></div>
-      <div class="slot"><time>9:00 AM</time><span>Morning circle - songs, weather report, big feelings check-in</span></div>
-      <div class="slot"><time>10:00 AM</time><span>Learning centers &amp; art (washable marker certified)</span></div>
-      <div class="slot"><time>11:30 AM</time><span>Lunch &amp; story time</span></div>
-      <div class="slot"><time>12:30 PM</time><span>Nap / quiet zone - recharge those batteries</span></div>
-      <div class="slot"><time>2:30 PM</time><span>Snack &amp; playground time</span></div>
-      <div class="slot"><time>4:00 PM</time><span>Clubs, games &amp; homework help</span></div>
-      <div class="slot"><time>5:30 PM</time><span>Pickup - see you tomorrow, Zone kid!</span></div>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="handprint hp-hero-left" aria-hidden="true"><img src="assets/handprint-green.svg" alt=""></span>
+    <span class="handprint hp-hero-right" aria-hidden="true"><img src="assets/handprint-blue.svg" alt=""></span>
+    <div class="hero-inner">
+      <img src="assets/zone-logo.webp" alt="The Zone - hand-drawn sign, blue marker letters on a green card" class="hero-logo">
+      <h1 class="hero-title">
+        Get in
+        <span class="zone-text">
+          <span>T</span><span>h</span><span>e</span><span>&nbsp;</span><span>Z</span><span>o</span><span>n</span><span>e</span><span>!</span>
+        </span>
+      </h1>
+      <p class="hero-sub">Child care &amp; daycare with big energy and bigger imaginations.
+      Green card, blue marker, and a whole lot of play - that's The Zone way.</p>
+      <div class="hero-actions">
+        <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+        <a href="#programs" class="btn btn-outline">See The Programs</a>
+      </div>
+      <ul class="hero-chips">
+        <li>Safe &amp; happy</li>
+        <li>Snacks &amp; stories</li>
+        <li>Homework help</li>
+        <li>Big imaginations</li>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="why">
-  <h2 class="sec-title"><span class="u">Why families pick The Zone</span></h2>
-  <p class="sec-sub">Besides the extremely official hand-drawn sign.</p>
-  <div class="why">
-    <div>✅ Safe, supervised play - always</div>
-    <div>✅ Grown-ups who learn every kid's name (and their dinosaur's name)</div>
-    <div>✅ Daily reports at pickup, gold stars included</div>
-    <div>✅ Homework help that actually helps</div>
-    <div>✅ Snacks, naps, and repeat-worthy jokes</div>
-    <div>✅ Hand-made everything - just like our sign</div>
-  </div>
-</section>
+  <!-- WELCOME MESSAGE -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <span class="kicker kicker-multi">Welcome!</span>
+      <h2>A big <span class="hl hl-green">hello</span> from The Zone</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi there, and welcome to The Zone! Around here, sneakers get squeaky, block towers
+        get tall, and every single kid is the main character of their own day.</p>
+        <p>We keep things simple: safe rooms, happy kids, kind grown-ups, and a sign on the door
+        we drew ourselves - because The Zone is the kind of place where the best things are
+        still made by hand.</p>
+        <p>Come play, come learn, come nap like a champion. The door (and the sign) is always here.</p>
+        <p style="margin-top:14px"><strong>See you soon,</strong><br>The Zone Crew 🖍️<br>
+        <span style="color:var(--ink-soft)">The Zone</span></p>
+      </div>
+      <div class="about-card">
+        <div class="about-star" aria-hidden="true">★</div>
+        <h3>Today in The Zone</h3>
+        <p>Friday, December 11 — Marker Madness! 🖍️ Wear your messiest play clothes,
+        bring your best ideas, and don't miss popsicle time at 3:00.</p>
+        <span class="handprint hp-card" aria-hidden="true"><img src="assets/handprint-green.svg" alt=""></span>
+      </div>
+    </div>
+  </section>
 
-<section id="enroll">
-  <div class="enroll">
-    <span class="star" style="top:12%;left:8%">★</span>
-    <span class="star" style="top:20%;right:10%">★</span>
-    <span class="star" style="bottom:16%;left:14%">★</span>
-    <span class="star" style="bottom:10%;right:6%">★</span>
-    <h2>Ready to get in The Zone?</h2>
-    <p>Spots are open in every program! Drop your name in the crayon box and a Zone grown-up will get back to you faster than a toddler can find a marker.</p>
-    <a class="btn" href="#top" onclick="alert('Enrollment is opening soon - check back, future Zone kid! 🖍️');return false;">Save My Spot!</a>
-  </div>
-</section>
+  <!-- PROGRAMS -->
+  <section class="section" id="programs">
+    <div class="section-head">
+      <span class="kicker kicker-multi">Programs</span>
+      <h2>Pick your <span class="hl hl-blue">zone</span></h2>
+      <p style="color:var(--ink-soft);font-weight:600">Every one comes with snacks, stories, and supervised silliness.</p>
+    </div>
+    <div class="program-grid">
+      <article class="program-card pc-little">
+        <div class="program-emoji" aria-hidden="true">🧸</div>
+        <h3>Little Zone</h3>
+        <span class="program-ages">Ages 2-3</span>
+        <p>Soft play, first friends, tiny masterpieces, and the world's most dramatic
+        peekaboo tournaments.</p>
+      </article>
+      <article class="program-card pc-big">
+        <div class="program-emoji" aria-hidden="true">🎨</div>
+        <h3>Big Zone</h3>
+        <span class="program-ages">Ages 4-5</span>
+        <p>Pre-K prep the fun way: letters, numbers, show-and-tell, and glitter.
+        So much glitter.</p>
+      </article>
+      <article class="program-card pc-afterschool">
+        <div class="program-emoji" aria-hidden="true">🚀</div>
+        <h3>After School Zone</h3>
+        <span class="program-ages">Ages 6-10</span>
+        <p>Homework help first, then games, clubs, and playground championships
+        until pickup.</p>
+      </article>
+      <article class="program-card pc-summer">
+        <div class="program-emoji" aria-hidden="true">☀️</div>
+        <h3>Summer Zone</h3>
+        <span class="program-ages">Ages 4-10</span>
+        <p>Water days, field games, popsicle economics, and the annual cardboard-box
+        fort contest.</p>
+      </article>
+    </div>
+  </section>
 
-<footer>
-  <div class="marker">The Zone</div>
-  <div>Child care &amp; daycare - where kids get in the zone.</div>
-  <small>Hand-drawn with 💙 + 💚 since 2026 · A play-and-pretend site, just for fun.</small>
+  <!-- WHY US -->
+  <section class="section" id="why">
+    <div class="section-head">
+      <span class="kicker kicker-multi">Why us</span>
+      <h2>Why families pick <span class="hl hl-green">The Zone</span></h2>
+      <p style="color:var(--ink-soft);font-weight:600">Besides the extremely official hand-drawn sign.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-emoji">🛟</span><h4>Safe &amp; supervised</h4><p>Safe, supervised play - always, every minute of the day.</p></div>
+      <div class="why-card"><span class="why-emoji">🦕</span><h4>Grown-ups who care</h4><p>We learn every kid's name (and their dinosaur's name).</p></div>
+      <div class="why-card"><span class="why-emoji">⭐</span><h4>Daily reports</h4><p>A pickup report every day, gold stars included.</p></div>
+      <div class="why-card"><span class="why-emoji">✏️</span><h4>Homework heroes</h4><p>Homework help that actually helps, so evenings stay easy.</p></div>
+      <div class="why-card"><span class="why-emoji">🍎</span><h4>Snacks &amp; naps</h4><p>Snacks, naps, and repeat-worthy jokes, on repeat.</p></div>
+      <div class="why-card"><span class="why-emoji">🖐️</span><h4>Hand-made everything</h4><p>From the sign on the door to the handprints on the wall.</p></div>
+    </div>
+  </section>
+
+  <!-- ENROLL CTA -->
+  <section class="section" id="enroll">
+    <div class="enroll-card">
+      <span class="handprint hp-enroll-1" aria-hidden="true"><img src="assets/handprint-green.svg" alt=""></span>
+      <span class="handprint hp-enroll-2" aria-hidden="true"><img src="assets/handprint-blue.svg" alt=""></span>
+      <h2>Ready to get in <span class="hl hl-blue">The Zone?</span></h2>
+      <p class="enroll-sub">Enrollment is OPEN! Spots are open in every program. Here's how to join:</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><h4>Say hello</h4><p>Tell us about your little one and which zone sounds right.</p></div></li>
+        <li><span class="step-num">2</span><div><h4>Fill the application</h4><p>The full (pretend) enrollment application takes a few minutes.</p></div></li>
+        <li><span class="step-num">3</span><div><h4>Join The Zone</h4><p>Pick your start date and add your handprint to the wall.</p></div></li>
+      </ol>
+      <a href="enroll.html" class="btn btn-primary btn-big">Start the Enrollment Application</a>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="footer-logo">
+  <p class="footer-tag">Child Care &amp; Daycare</p>
+  <div class="footer-links">
+    <a href="enroll.html">Enroll</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a><a href="enroll.html#status">Application Status</a>
+  </div>
+  <p class="footer-contact">Where kids get in The Zone · Open Monday–Friday (pretend hours, all the fun)</p>
+  <p class="footer-copy">© 2026 The Zone. Hand-drawn with 💙 + 💚 since 2026.<br>
+  <span class="demo-note">A play-and-pretend site, just for fun - no real daycare info here. 🎈</span></p>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

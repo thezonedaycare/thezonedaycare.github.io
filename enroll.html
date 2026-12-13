@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enrollment Application | The Zone</title>
+<meta name="description" content="Apply to join The Zone - the full pretend enrollment application with status tracking.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="shapes" aria-hidden="true">
+  <span class="shape star s1"></span><span class="shape dot s2"></span>
+  <span class="shape star s3"></span><span class="shape dot s4"></span>
+  <span class="shape star s5"></span><span class="shape dot s6"></span>
+  <span class="shape star s7"></span>
+</div>
+<div class="weather-bar" id="weatherBar" role="status">
+  <span>🎉 <strong>Enrollment is OPEN!</strong> Spots are open in every program right now.
+  Apply below!</span>
+  <button class="wb-close" id="wbClose" aria-label="Dismiss enrollment announcement">×</button>
+</div>
+<header class="site-header" id="top">
+  <a class="brand" href="index.html">
+    <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="brand-logo">
+    <span class="brand-name">The Zone<br><em>child care &amp; daycare</em></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a>
+    <a href="enroll.html" class="nav-cta active">Enroll</a>
+  </nav>
+  <div class="hdr-btns">
+    <button class="allmenu-btn" id="bigMenuBtn" aria-label="Open full site menu">☰ Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="big-menu" id="bigMenu" aria-hidden="true">
+  <div class="big-menu-card">
+    <button class="big-menu-close" id="bigMenuClose" aria-label="Close menu">×</button>
+    <div class="bm-head">
+      <img src="assets/zone-logo.webp" alt="" class="bm-logo">
+      <p>Every page, one happy menu 🖍️</p>
+    </div>
+    <div class="big-menu-grid">
+      <div class="bm-group">
+        <h4>Discover</h4>
+        <ul>
+        <li><a href="index.html">Home &amp; Welcome</a></li>
+        <li><a href="index.html#about">About The Zone</a></li>
+        <li><a href="index.html#programs">Programs</a></li>
+        <li><a href="index.html#why">Why Families Pick Us</a></li>
+        </ul>
+      </div>
+      <div class="bm-group">
+        <h4>Join Us</h4>
+        <ul>
+        <li><a href="enroll.html">Enrollment Application</a></li>
+        <li><a href="enroll.html#status">Application Status</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<main>
+<section class="page-hero">
+  <span class="kicker kicker-multi">Enrollment application</span>
+  <h1>Let's get you in <span class="hl hl-green">The Zone!</span></h1>
+  <p class="page-hero-sub">Enrollment is OPEN and the full application is below - it's all pretend,
+  so every application happily goes nowhere. 🖍️</p>
+</section>
+
+  <section class="section" style="max-width:960px;padding-bottom:0">
+    <div class="info-card c-green" style="border-top-width:8px;margin-bottom:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <h3 style="font-size:1.4rem">🗓️ Enrollment office hours</h3>
+          <p>Enrollment is <strong>open every day</strong> - mornings, afternoons, weekends, all of it.
+          The (pretend) enrollment office never closes, and every application gets read with
+          a juice box in hand. 🧃</p>
+        </div>
+        <span class="chip chip-green" style="font-size:1rem">Open today - come on in!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS TRACKER DEMO -->
+  <section class="section" id="status" style="max-width:960px;padding-bottom:0">
+    <div class="info-card c-blue" style="border-top-width:8px;margin-bottom:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div>
+          <h3 style="font-size:1.4rem">📋 Application review status</h3>
+          <p>Sample application <strong>#ZONE-0207 — Max T. (Big Zone)</strong></p>
+        </div>
+        <button class="btn btn-outline" type="button" onclick="window.print()">🖨️ Print Application</button>
+      </div>
+      <div class="status-track">
+        <div class="status-step done"><span class="status-dot">✓</span><strong>Submitted</strong><small>Dec 10, 3:42 PM</small></div>
+        <div class="status-arrow">→</div>
+        <div class="status-step current"><span class="status-dot">👀</span><strong>Under Review</strong><small>The Zone Crew is reading it now</small></div>
+        <div class="status-arrow">→</div>
+        <div class="status-step"><span class="status-dot">🎉</span><strong>Approved</strong><small>Welcome to The Zone!</small></div>
+      </div>
+      <div class="status-track" style="margin-top:10px;opacity:0.85">
+        <div class="status-step alt"><span class="status-dot">⏳</span><strong>Waitlisted</strong><small>Program full - you're in line</small></div>
+        <div class="status-arrow">or</div>
+        <div class="status-step alt"><span class="status-dot">💌</span><strong>Denied</strong><small>Kind note + other options</small></div>
+      </div>
+      <p class="form-note" style="margin-top:16px">Every application moves through: <strong>Submitted → Under Review →
+      Approved / Waitlisted / Denied</strong>. Families get an accepted-or-waitlisted notification by
+      email, text, and carrier pigeon the moment a decision lands.</p>
+    </div>
+
+    <div class="card-grid grid-2" style="margin-bottom:26px">
+      <div class="notice-strip notice-green">
+        <span style="font-size:1.5rem">🎉</span>
+        <span><strong>Sample notification — Approved:</strong><br>
+        "Great news! Max T.'s application to Big Zone has been <strong>approved</strong>!
+        Tap here to pick your enrollment appointment and get your handprint ready."</span>
+      </div>
+      <div class="notice-strip notice-yellow">
+        <span style="font-size:1.5rem">⏳</span>
+        <span><strong>Sample notification — Waitlisted:</strong><br>
+        "Big Zone is full right now - you're <strong>#2 on the waitlist</strong>.
+        We'll text you the second a spot opens."</span>
+      </div>
+    </div>
+
+    <div class="info-card c-purple" style="border-top-width:8px;margin-bottom:26px">
+      <h3 style="font-size:1.3rem">📅 Enrollment appointment</h3>
+      <p>Once approved, families book a 20-minute enrollment appointment to sign papers,
+      meet the grown-ups, and press a brand-new handprint onto the Zone wall. Demo openings:</p>
+      <div class="card-grid grid-4" style="margin-top:14px">
+        <div class="info-card c-yellow" style="padding:16px;text-align:center"><strong>Monday</strong><br>4:30 PM</div>
+        <div class="info-card c-green" style="padding:16px;text-align:center"><strong>Tuesday</strong><br>5:00 PM</div>
+        <div class="info-card c-blue" style="padding:16px;text-align:center"><strong>Thursday</strong><br>4:30 PM</div>
+        <div class="info-card c-magenta" style="padding:16px;text-align:center"><strong>Friday</strong><br>5:30 PM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION FORM -->
+  <section class="section" style="max-width:860px;padding-top:20px">
+    <div class="section-head">
+      <span class="kicker kicker-multi">The application</span>
+      <h2>Child enrollment <span class="hl hl-blue">application</span></h2>
+      <p style="color:var(--ink-soft)"><span class="demo-tag">Demo form</span> 100% pretend - a fun way to see what families fill out.</p>
+    </div>
+    <div class="info-card c-magenta" style="border-top-width:8px">
+      <form class="demo-form" data-success="enrollSuccess">
+        <h3 style="font-size:1.2rem">👶 About the child</h3>
+        <div class="form-row">
+          <div class="field"><label for="kid">Child's first name</label>
+            <input id="kid" type="text" placeholder="e.g. Mia" required></div>
+          <div class="field"><label for="dob">Child's date of birth</label>
+            <input id="dob" type="date" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="rel">Your relationship to child</label>
+            <select id="rel" required>
+              <option value="">Choose one…</option>
+              <option>Mom</option><option>Dad</option><option>Grandparent</option>
+              <option>Legal guardian</option><option>Other family</option>
+            </select></div>
+          <div class="field"><label for="langs">Languages spoken at home</label>
+            <input id="langs" type="text" placeholder="e.g. English & Spanish"></div>
+        </div>
+
+        <h3 style="font-size:1.2rem;margin-top:8px">🚨 Parent &amp; emergency contact</h3>
+        <div class="form-row">
+          <div class="field"><label for="parent">Parent / guardian name</label>
+            <input id="parent" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Best phone</label>
+            <input id="phone" type="tel" placeholder="(555) 000-0000" required></div>
+        </div>
+        <div class="field"><label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required></div>
+        <div class="form-row">
+          <div class="field"><label for="ecname">Emergency contact name</label>
+            <input id="ecname" type="text" placeholder="Someone besides you" required></div>
+          <div class="field"><label for="ecphone">Emergency contact phone</label>
+            <input id="ecphone" type="tel" placeholder="(555) 000-0000" required></div>
+        </div>
+        <div class="field"><label for="pickup">Authorized pickup list</label>
+          <textarea id="pickup" placeholder="Names + relations of everyone allowed to pick up (e.g. Grandma Rose — grandmother)" required></textarea></div>
+
+        <h3 style="font-size:1.2rem;margin-top:8px">🏫 Enrollment details</h3>
+        <div class="form-row">
+          <div class="field"><label for="start">Requested start date</label>
+            <input id="start" type="date" required></div>
+          <div class="field"><label for="program">Desired program</label>
+            <select id="program" required>
+              <option value="">Choose one…</option>
+              <option>Little Zone (ages 2-3)</option>
+              <option>Big Zone (ages 4-5)</option>
+              <option>After School Zone (ages 6-10)</option>
+              <option>Summer Zone (ages 4-10)</option>
+              <option>Not sure - help us choose!</option>
+            </select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="ftpt">Full-time or part-time</label>
+            <select id="ftpt" required>
+              <option value="">Choose one…</option>
+              <option>Full-time (Mon–Fri)</option>
+              <option>Part-time (M/W/F)</option>
+              <option>Part-time (T/Th)</option>
+            </select></div>
+          <div class="field"><label for="care">Early drop-off or late pickup</label>
+            <select id="care" required>
+              <option value="">Choose one…</option>
+              <option>Early drop-off</option>
+              <option>Late pickup</option>
+              <option>Both</option>
+              <option>Neither</option>
+            </select></div>
+        </div>
+        <div class="field"><label>Days attending</label>
+          <div class="day-checks">
+            <label><input type="checkbox" checked> Mon</label>
+            <label><input type="checkbox" checked> Tue</label>
+            <label><input type="checkbox" checked> Wed</label>
+            <label><input type="checkbox" checked> Thu</label>
+            <label><input type="checkbox" checked> Fri</label>
+          </div></div>
+        <div class="field"><label for="prev">Previous daycare experience</label>
+          <select id="prev">
+            <option value="">Choose one…</option>
+            <option>First time - brand new to daycare!</option>
+            <option>Some daycare or preschool before</option>
+            <option>Years of daycare experience</option>
+            <option>Coming from another local center</option>
+          </select></div>
+
+        <h3 style="font-size:1.2rem;margin-top:8px">💙 Additional information</h3>
+        <div class="form-row">
+          <div class="field"><label for="fav">Favorite activities</label>
+            <input id="fav" type="text" placeholder="e.g. dinosaurs, puddles, trucks"></div>
+          <div class="field"><label for="food">Food preferences &amp; allergies</label>
+            <input id="food" type="text" placeholder="e.g. loves pasta, no nuts"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="nap">Nap schedule</label>
+            <select id="nap">
+              <option value="">Choose one…</option>
+              <option>Still naps daily</option>
+              <option>Naps sometimes</option>
+              <option>No more naps</option>
+            </select></div>
+          <div class="field"><label for="potty">Potty-training status</label>
+            <select id="potty">
+              <option value="">Choose one…</option>
+              <option>Fully potty-trained</option>
+              <option>In progress</option>
+              <option>Not started yet (totally fine!)</option>
+              <option>Not applicable (big kid)</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="notes">Anything else we should know?</label>
+          <textarea id="notes" placeholder="Fears, routines, comfort items, medical notes…"></textarea></div>
+
+        <p class="form-note">By sending this pretend form you agree to absolutely nothing - it's a demo.
+        On a real site this would land on The Zone Crew's desk with a happy ping. 🖍️</p>
+        <button class="btn btn-primary btn-big" type="submit">Submit Application 🚀</button>
+      </form>
+      <div class="form-success" id="enrollSuccess">
+        <div class="big">🎉</div>
+        <h3>Application submitted!</h3>
+        <p>Status: <span class="chip chip-blue">Submitted</span> → next stop, <strong>Under Review</strong>.
+        In a real daycare site, The Zone Crew would review it within two school days and send your
+        accepted-or-waitlisted notification. Thanks for playing along!</p>
+        <p class="confetti">🎊 🖍️ 🎈 ⭐ 🎊</p>
+        <p style="margin-top:14px"><button class="btn btn-outline" type="button" onclick="window.print()">🖨️ Print Application</button></p>
+      </div>
+    </div>
+    <div class="card-grid grid-3" style="margin-top:30px">
+      <div class="info-card c-yellow"><div class="card-emoji">💛</div><h3>Ages</h3><p>Little Zone starts at 2, and After School Zone runs through age 10.</p></div>
+      <div class="info-card c-green"><div class="card-emoji">🕢</div><h3>Hours</h3><p>Monday–Friday, 7:30 AM to 5:30 PM, all year round.</p></div>
+      <div class="info-card c-blue"><div class="card-emoji">🖐️</div><h3>Handprint wall</h3><p>Every new Zone kid adds a handprint to the wall on day one.</p></div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="footer-logo">
+  <p class="footer-tag">Child Care &amp; Daycare</p>
+  <div class="footer-links">
+    <a href="enroll.html">Enroll</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a><a href="enroll.html#status">Application Status</a>
+  </div>
+  <p class="footer-contact">Where kids get in The Zone · Open Monday–Friday (pretend hours, all the fun)</p>
+  <p class="footer-copy">© 2026 The Zone. Hand-drawn with 💙 + 💚 since 2026.<br>
+  <span class="demo-note">A play-and-pretend site, just for fun - no real daycare info here. 🎈</span></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
