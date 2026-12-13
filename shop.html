@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | The Zone</title>
+<meta name="description" content="See the green, blue, and white The Zone T-shirts in our pretend shop. $10 each.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="shapes" aria-hidden="true">
+  <span class="shape star s1"></span><span class="shape dot s2"></span>
+  <span class="shape star s3"></span><span class="shape dot s4"></span>
+  <span class="shape star s5"></span><span class="shape dot s6"></span>
+  <span class="shape star s7"></span>
+</div>
+<div class="weather-bar" id="weatherBar" role="status">
+  <span>🎉 <strong>Enrollment is OPEN!</strong> Spots are open in every program right now.
+  Apply on the <a href="enroll.html">Enroll page</a>!</span>
+  <button class="wb-close" id="wbClose" aria-label="Dismiss enrollment announcement">×</button>
+</div>
+<header class="site-header" id="top">
+  <a class="brand" href="index.html">
+    <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="brand-logo">
+    <span class="brand-name">The Zone<br><em>child care &amp; daycare</em></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a>
+    <a href="shop.html" class="active" aria-current="page">Shop</a>
+    <a href="enroll.html" class="nav-cta">Enroll</a>
+  </nav>
+  <div class="hdr-btns">
+    <button class="allmenu-btn" id="bigMenuBtn" aria-label="Open full site menu">☰ Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+    <a class="drawer-brand" href="index.html">
+      <img src="assets/zone-logo.webp" alt="">
+      <span>The Zone</span>
+    </a>
+    <nav class="drawer-nav" aria-label="Site">
+      <a href="index.html">Home <span class="plus">+</span></a>
+      <a href="index.html#about">About <span class="plus">+</span></a>
+      <a href="index.html#programs">Programs <span class="plus">+</span></a>
+      <a href="index.html#why">Why Us <span class="plus">+</span></a>
+      <a href="shop.html" class="active" aria-current="page">Shop <span class="plus">+</span></a>
+      <a href="enroll.html">Enroll <span class="plus">+</span></a>
+    </nav>
+  </div>
+</div>
+<main>
+  <section class="page-hero shop-hero">
+    <img class="shop-print shop-print-left" src="assets/handprint-green.svg" alt="" aria-hidden="true">
+    <img class="shop-print shop-print-right" src="assets/handprint-blue.svg" alt="" aria-hidden="true">
+    <span class="kicker kicker-multi">Pretend merch shop</span>
+    <h1>The Zone <span class="hl hl-green">Shop</span></h1>
+    <p class="page-hero-sub">Pick your favorite color. The Zone tees are <strong>$10 each.</strong></p>
+    <p class="shop-demo">Just for play. No real orders or payments.</p>
+  </section>
+  <section class="section shop-shelf" aria-label="The Zone T-shirts">
+    <h2>The Zone tees</h2>
+    <div class="shop-grid">
+    <article class="shop-card shop-card-green">
+      <img src="assets/shirt-green.webp" alt="Green T-shirt with The Zone logo printed on the front" width="1000" height="1000">
+      <div class="shop-card-body">
+        <div class="shop-card-heading"><h3>Marker Green Tee</h3><span class="shop-price">$10</span></div>
+        <p><span class="shop-swatch shop-swatch-green" aria-hidden="true"></span>The Zone logo tee</p>
+        <button class="btn btn-primary" type="button" data-shirt="Marker Green Tee" aria-label="Add Marker Green Tee to pretend cart">Add to pretend cart</button>
+      </div>
+    </article>
+    <article class="shop-card shop-card-blue">
+      <img src="assets/shirt-blue.webp" alt="Blue T-shirt with The Zone logo printed on the front" width="1000" height="1000">
+      <div class="shop-card-body">
+        <div class="shop-card-heading"><h3>Royal Blue Tee</h3><span class="shop-price">$10</span></div>
+        <p><span class="shop-swatch shop-swatch-blue" aria-hidden="true"></span>The Zone logo tee</p>
+        <button class="btn btn-primary" type="button" data-shirt="Royal Blue Tee" aria-label="Add Royal Blue Tee to pretend cart">Add to pretend cart</button>
+      </div>
+    </article>
+    <article class="shop-card shop-card-yellow">
+      <img src="assets/shirt-white.webp" alt="White T-shirt with The Zone logo printed on the front" width="1000" height="1000">
+      <div class="shop-card-body">
+        <div class="shop-card-heading"><h3>Cloud White Tee</h3><span class="shop-price">$10</span></div>
+        <p><span class="shop-swatch shop-swatch-white" aria-hidden="true"></span>The Zone logo tee</p>
+        <button class="btn btn-primary" type="button" data-shirt="Cloud White Tee" aria-label="Add Cloud White Tee to pretend cart">Add to pretend cart</button>
+      </div>
+    </article>
+    </div>
+    <details class="shop-cart" id="shop-cart">
+      <summary>Pretend cart <span id="cart-count" class="shop-count">0</span></summary>
+      <p id="cart-status" role="status">Your pretend cart is empty.</p>
+      <ul id="cart-items"></ul>
+      <button class="shop-clear" id="cart-clear" type="button" hidden>Clear cart</button>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+  <img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="footer-logo">
+  <p class="footer-tag">Child Care &amp; Daycare</p>
+  <div class="footer-links">
+    <a href="enroll.html">Enroll</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a>
+    <a href="index.html#why">Why Us</a><a href="enroll.html#status">Application Status</a><a href="shop.html" aria-current="page">Shop</a>
+  </div>
+  <p class="footer-contact">Where kids get in The Zone · Open Monday–Friday (pretend hours, all the fun)</p>
+  <p class="footer-copy">© 2026 The Zone. Hand-drawn with 💙 + 💚 since 2026.<br>
+  <span class="demo-note">A play-and-pretend site, just for fun - no real daycare info here. 🎈</span></p>
+</footer>
+
+<script src="script.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

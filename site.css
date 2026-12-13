@@ -399,3 +399,35 @@
   transition: transform .18s ease;
 }
 .poster-wrap:hover .poster-img { transform: scale(1.02) rotate(-0.4deg); }
+
+/* The Zone merch shop */
+.shop-hero { position: relative; isolation: isolate; overflow: hidden; padding-inline: 18px; }
+.shop-print { position: absolute; top: 22%; z-index: -1; width: clamp(55px, 10vw, 118px); opacity: .24; pointer-events: none; }
+.shop-print-left { left: 8%; transform: rotate(-22deg); }
+.shop-print-right { right: 8%; transform: rotate(20deg); }
+.shop-demo { margin: 12px auto 0; font-size: .9rem; color: var(--ink-soft); }
+.shop-shelf { padding-top: 28px; }
+.shop-shelf h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 18px; }
+.shop-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shop-card { overflow: hidden; background: white; border: 2px solid #dcebf3; border-top: 6px solid var(--sky); border-radius: 20px; box-shadow: var(--shadow); }
+.shop-card-green { border-top-color: var(--green); }
+.shop-card-yellow { border-top-color: #f4bb37; }
+.shop-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.shop-card-body { padding: 16px; }
+.shop-card-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.shop-card-heading h3 { font-size: 1.17rem; }
+.shop-price { font-family: 'Chelsea Market', sans-serif; color: #0d4e87; background: #e7f5ff; border-radius: 10px; padding: 4px 9px; }
+.shop-card p { margin: 10px 0 15px; color: var(--ink-soft); font-size: .92rem; }
+.shop-card .btn { width: 100%; padding: 10px 8px; justify-content: center; font-size: .95rem; }
+.shop-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; border: 1px solid #53677c; }
+.shop-swatch-green { background: #15934c; }
+.shop-swatch-blue { background: #1859cc; }
+.shop-swatch-white { background: #fff; }
+.shop-cart { margin-top: 26px; border: 2px dashed #b5dced; border-radius: 16px; padding: 14px 18px; background: #f0faff; }
+.shop-cart summary { width: fit-content; cursor: pointer; font-family: 'Chelsea Market', sans-serif; }
+.shop-count { color: white; background: #185b9d; border-radius: 1em; padding: 2px 8px; margin-left: 5px; }
+.shop-cart p { margin-top: 8px; }
+.shop-cart ul { padding-left: 20px; }
+.shop-clear { margin-top: 10px; background: none; border: 0; text-decoration: underline; color: #0d4e87; cursor: pointer; font: inherit; }
+@media (max-width: 700px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .shop-grid { grid-template-columns: 1fr; } .shop-print-left { left: 1%; } .shop-print-right { right: 1%; } }
