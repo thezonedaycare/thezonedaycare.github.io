@@ -9,14 +9,14 @@
   buy.className = 'shop-clear';
   buy.id = 'cart-buy';
   buy.type = 'button';
-  buy.textContent = 'Pretend buy';
+  buy.textContent = 'Buy';
   buy.disabled = true;
   panel.append(buy);
 
   function render(message) {
     const total = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
     count.textContent = total;
-    status.textContent = total ? `${message} Pretend total: $${total * 10}.` : message;
+    status.textContent = total ? `${message} Total: $${total * 10}.` : message;
     items.replaceChildren(...[...cart].map(([name, qty]) => {
       const item = document.createElement('li');
       item.textContent = `${name} × ${qty}`;
@@ -39,12 +39,16 @@
   clear.addEventListener('click', () => {
     cart.clear();
     panel.querySelector('summary').focus();
-    render('Your pretend cart is empty.');
+    render('Your cart is empty.');
   });
   buy.addEventListener('click', () => {
     if (!cart.size) return;
+    if (window.ZoneInbox && typeof window.ZoneInbox.add === 'function') {
+      const itemsBought = [...cart].map(([name, qty]) => `${name} × ${qty}`);
+      window.ZoneInbox.add('Shop order selections', { items: itemsBought });
+    }
     cart.clear();
     panel.open = true;
-    render('Thank you for shopping with us! This is just a fake, no card info needed.');
+    render('Thank you for shopping with us!');
   });
 })();

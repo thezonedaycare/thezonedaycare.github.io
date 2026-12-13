@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enrollment Application | The Zone</title>
-<meta name="description" content="Apply to join The Zone - the full pretend enrollment application with status tracking.">
+<meta name="description" content="Apply to join The Zone - enrollment application and status tracking.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
     <a href="staff-portal.html">Staff Login</a>
     <a href="shop.html">Shop</a>
     <a href="enroll.html" class="nav-cta active">Enroll</a>
-  </nav>
+  <a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></nav>
   <div class="hdr-btns">
     <button class="allmenu-btn" id="bigMenuBtn" aria-label="Open full site menu">☰ Menu</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
@@ -61,15 +61,14 @@
       <a href="staff-portal.html">Staff Login <span class="plus">+</span></a>
       <a href="shop.html">Shop <span class="plus">+</span></a>
       <a href="enroll.html" class="active">Enroll <span class="plus">+</span></a>
-    </nav>
+    <a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></nav>
   </div>
 </div>
 <main>
 <section class="page-hero">
   <span class="kicker kicker-multi">Enrollment application</span>
   <h1>Let's get you in <span class="hl hl-green">The Zone!</span></h1>
-  <p class="page-hero-sub">Enrollment is OPEN and the full application is below - it's all pretend,
-  so every application happily goes nowhere. 🖍️</p>
+  <p class="page-hero-sub">Enrollment is OPEN. Complete the application below. Selections save on this device only and are not sent to staff. 🖍️</p>
 </section>
 
   <section class="section" style="max-width:960px;padding-bottom:0">
@@ -77,16 +76,14 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
         <div>
           <h3 style="font-size:1.4rem">🗓️ Enrollment office hours</h3>
-          <p>Enrollment is <strong>open every day</strong> - mornings, afternoons, weekends, all of it.
-          The (pretend) enrollment office never closes, and every application gets read with
-          a juice box in hand. 🧃</p>
+          <p>Enrollment is open every day. Contact the daycare for current enrollment office hours.</p>
         </div>
         <span class="chip chip-green" style="font-size:1rem">Open today - come on in!</span>
       </div>
     </div>
   </section>
 
-  <!-- STATUS TRACKER DEMO -->
+  <!-- STATUS TRACKER -->
   <section class="section" id="status" style="max-width:960px;padding-bottom:0">
     <div class="info-card c-blue" style="border-top-width:8px;margin-bottom:26px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
@@ -117,19 +114,19 @@
       <div class="notice-strip notice-green">
         <span style="font-size:1.5rem">🎉</span>
         <span><strong>Sample notification — Approved:</strong><br>
-        "No student is enrolled yet. Enrollment is open. Submit a pretend application to get started."</span>
+        "No student is enrolled yet. Enrollment is open. Submit an application to get started."</span>
       </div>
       <div class="notice-strip notice-yellow">
         <span style="font-size:1.5rem">⏳</span>
         <span><strong>Sample notification — Waitlisted:</strong><br>
-        "Enrollment is open. Submit a pretend application to get started."</span>
+        "Enrollment is open. Submit an application to get started."</span>
       </div>
     </div>
 
     <div class="info-card c-purple" style="border-top-width:8px;margin-bottom:26px">
       <h3 style="font-size:1.3rem">📅 Enrollment appointment</h3>
       <p>Once approved, families book a 20-minute enrollment appointment to sign papers,
-      meet the grown-ups, and press a brand-new handprint onto the Zone wall. Demo openings:</p>
+      meet the grown-ups, and press a brand-new handprint onto the Zone wall. Current openings:</p>
       <div class="card-grid grid-4" style="margin-top:14px">
         <div class="info-card c-yellow" style="padding:16px;text-align:center"><strong>Monday</strong><br>4:30 PM</div>
         <div class="info-card c-green" style="padding:16px;text-align:center"><strong>Tuesday</strong><br>5:00 PM</div>
@@ -144,10 +141,11 @@
     <div class="section-head">
       <span class="kicker kicker-multi">The application</span>
       <h2>Child enrollment <span class="hl hl-blue">application</span></h2>
-      <p style="color:var(--ink-soft)"><span class="demo-tag">Demo form</span> 100% pretend - a fun way to see what families fill out.</p>
+      <p style="color:var(--ink-soft)">Applications save on this device only and are not sent to staff.</p>
     </div>
     <div class="info-card c-magenta" style="border-top-width:8px">
-      <form class="demo-form" data-success="enrollSuccess">
+      <form class="demo-form" data-success="enrollSuccess" data-zone-inbox="Enrollment selections">
+        <p class="form-note">Do not enter real personal details. Only program and schedule selections are saved in this browser on this device.</p>
         <h3 style="font-size:1.2rem">👶 About the child</h3>
         <div class="form-row">
           <div class="field"><label for="kid">Child's first name</label>
@@ -259,16 +257,14 @@
         <div class="field"><label for="notes">Anything else we should know?</label>
           <textarea id="notes" placeholder="Fears, routines, comfort items, medical notes…"></textarea></div>
 
-        <p class="form-note">By sending this pretend form you agree to absolutely nothing - it's a demo.
-        On a real site this would land on The Zone Crew's desk with a happy ping. 🖍️</p>
+        <p class="form-note">Selections save on this device only and are not sent to staff.</p>
         <button class="btn btn-primary btn-big" type="submit">Submit Application 🚀</button>
       </form>
       <div class="form-success" id="enrollSuccess">
         <div class="big">🎉</div>
         <h3>Application submitted!</h3>
         <p>Status: <span class="chip chip-blue">Submitted</span> → next stop, <strong>Under Review</strong>.
-        In a real daycare site, The Zone Crew would review it within two school days and send your
-        accepted-or-waitlisted notification. Thanks for playing along!</p>
+        Your selections are saved in the inbox on this device and are not sent to staff.</p>
         <p class="confetti">🎊 🖍️ 🎈 ⭐ 🎊</p>
         <p style="margin-top:14px"><button class="btn btn-outline" type="button" onclick="window.print()">🖨️ Print Application</button></p>
       </div>
@@ -287,12 +283,12 @@
   <div class="footer-links">
     <a href="enroll.html">Enroll</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a>
     <a href="index.html#why">Why Us</a><a href="enroll.html#status">Application Status</a><a href="shop.html">Shop</a>
-  </div>
-  <p class="footer-contact">Where kids get in The Zone · Open Monday–Friday (pretend hours, all the fun)</p>
-  <p class="footer-copy">© 2026 The Zone. Hand-drawn with 💙 + 💚 since 2026.<br>
-  <span class="demo-note">A play-and-pretend site, just for fun - no real daycare info here. 🎈</span></p>
+  <a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></div>
+  <p class="footer-contact">Where kids get in The Zone · Open Monday–Friday</p>
+  <p class="footer-copy">© 2026 The Zone. Hand-drawn with 💙 + 💚 since 2026.</p>
 </footer>
 
 <script src="script.js"></script>
+<script src="inbox.js"></script>
 </body>
 </html>

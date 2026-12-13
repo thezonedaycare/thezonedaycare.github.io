@@ -36,7 +36,7 @@
     });
   }
 
-  // demo forms: pretend submit with a happy success card
+  // Process application forms
   document.querySelectorAll('form.demo-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -49,7 +49,27 @@
     });
   });
 
-  // demo logins: any friendly credentials open the pretend dashboard
+  // Check the principal badge before showing the staff dashboard.
+  document.querySelectorAll('form[data-zone-badge-login="true"]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var badge = form.querySelector('#badgeNumber');
+      var password = form.querySelector('#badgePassword');
+      var note = form.querySelector('[data-login-error]');
+      if (badge.value.trim() !== 'ZON-001' || password.value !== 'Handprint2026') {
+        if (!note) { note = document.createElement('p'); note.dataset.loginError = 'true'; note.setAttribute('role', 'alert'); form.appendChild(note); }
+        note.textContent = 'Badge number or password is incorrect.';
+        return;
+      }
+      var login = form.closest('.zone-login-card');
+      if (login) login.style.display = 'none';
+      var dash = document.getElementById(form.dataset.dash || 'staffDash');
+      if (dash) { dash.classList.add('show'); dash.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Portal sign-in
   document.querySelectorAll('form.demo-login').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -76,7 +96,7 @@
     });
   }
 
-  // demo payment modal
+  // Payment modal
   var payOpen = document.querySelectorAll('[data-pay-open]');
   var payModal = document.getElementById('payModal');
   var payClose = document.getElementById('payClose');

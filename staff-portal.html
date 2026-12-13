@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Login | The Zone</title>
-<meta name="description" content="Pretend staff badge login for The Zone daycare.">
+<meta name="description" content="Principal badge sign-in for The Zone daycare.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,31 +17,31 @@
 <div class="weather-bar" id="weatherBar" role="status"><span>🎉 <strong>Enrollment is OPEN!</strong> Spots are open in every program right now. <a href="enroll.html">Apply today</a>!</span><button class="wb-close" id="wbClose" aria-label="Dismiss enrollment announcement">×</button></div>
 <header class="site-header" id="top">
   <a class="brand" href="index.html"><img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="brand-logo"><span class="brand-name">The Zone<br><em>child care &amp; daycare</em></span></a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a><a href="shop.html">Shop</a><a href="staff-portal.html" class="active" aria-current="page">Staff Login</a><a href="enroll.html" class="nav-cta">Enroll</a></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#programs">Programs</a><a href="shop.html">Shop</a><a href="staff-portal.html" class="active" aria-current="page">Staff Login</a><a href="enroll.html" class="nav-cta">Enroll</a><a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></nav>
   <div class="hdr-btns"><button class="allmenu-btn" id="bigMenuBtn" aria-label="Open full site menu">☰ Menu</button><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-panel"><button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button><a class="drawer-brand" href="index.html"><img src="assets/zone-logo.webp" alt=""><span>The Zone</span></a><nav class="drawer-nav" aria-label="Site"><a href="index.html">Home <span class="plus">+</span></a><a href="index.html#about">About <span class="plus">+</span></a><a href="index.html#programs">Programs <span class="plus">+</span></a><a href="shop.html">Shop <span class="plus">+</span></a><a href="staff-portal.html" class="active" aria-current="page">Staff Login <span class="plus">+</span></a><a href="enroll.html">Enroll <span class="plus">+</span></a></nav></div></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-panel"><button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button><a class="drawer-brand" href="index.html"><img src="assets/zone-logo.webp" alt=""><span>The Zone</span></a><nav class="drawer-nav" aria-label="Site"><a href="index.html">Home <span class="plus">+</span></a><a href="index.html#about">About <span class="plus">+</span></a><a href="index.html#programs">Programs <span class="plus">+</span></a><a href="shop.html">Shop <span class="plus">+</span></a><a href="staff-portal.html" class="active" aria-current="page">Staff Login <span class="plus">+</span></a><a href="enroll.html">Enroll <span class="plus">+</span></a><a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></nav></div></div>
 <main>
-<section class="page-hero"><span class="kicker kicker-multi">Staff portal</span><h1>Principal <span class="hl hl-blue">Login</span></h1><p class="page-hero-sub">A playful badge check-in for The Zone. This is pretend, not a real account system.</p></section>
+<section class="page-hero"><span class="kicker kicker-multi">Staff portal</span><h1>Principal <span class="hl hl-blue">Login</span></h1><p class="page-hero-sub">Enter the principal badge number and password.</p></section>
 <section class="section zone-login-section">
   <div class="zone-login-card">
-    <p class="zone-login-badge"><span class="demo-tag">Pretend login</span></p>
     <div class="zone-login-mark" aria-hidden="true">🖍️</div>
     <h2>Principal Sign In</h2>
-    <p class="zone-login-copy">Any badge number and password works. Nothing you type is saved or sent.</p>
-    <form class="demo-login zone-login-form" data-dash="staffDash">
-      <div class="field"><label for="badgeNumber">Badge number</label><input id="badgeNumber" name="badge" type="text" placeholder="e.g. Z-0042" autocomplete="off" required></div>
-      <div class="field"><label for="badgePassword">Password</label><input id="badgePassword" name="password" type="password" placeholder="Any password works" autocomplete="off" required></div>
+    <p class="zone-login-copy">Enter your badge number and password to clock in.</p>
+    <form class="demo-login zone-login-form" data-dash="staffDash" data-zone-badge-login="true">
+      <div class="field"><label for="badgeNumber">Badge number</label><input id="badgeNumber" name="badge" type="text" placeholder="ZON-001" autocomplete="off" required></div>
+      <div class="field"><label for="badgePassword">Password</label><input id="badgePassword" name="password" type="password" placeholder="Password" autocomplete="off" required></div>
       <button class="btn btn-primary zone-login-submit" type="submit">Clock In 🕐</button>
     </form>
   </div>
   <div class="zone-login-card zone-dashboard" id="staffDash" aria-live="polite">
-    <span class="chip chip-green">Pretend check-in complete</span><h2>Welcome, Mr. Joshua Samuel! 🖍️</h2><p class="zone-login-copy">Principal · The Zone</p>
+    <span class="chip chip-green">Check-in complete</span><h2>Welcome, Mr. Joshua Samuel! 🖍️</h2><p class="zone-login-copy">Principal · The Zone</p>
     <div class="zone-login-links"><a class="btn btn-outline" href="teacher.html">Principal profile</a><a class="btn btn-primary" href="enroll.html">Enrollment applications</a></div>
-    <p class="zone-login-copy">This demo does not protect private information or create a real account.</p>
+
   </div>
 </section>
 </main>
-<footer class="site-footer"><img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="footer-logo"><p class="footer-tag">Child Care &amp; Daycare</p><div class="footer-links"><a href="index.html">Home</a><a href="teacher.html">Principal</a><a href="enroll.html">Enroll</a><a href="shop.html">Shop</a><a href="staff-portal.html">Staff Login</a></div><p class="footer-copy">© 2026 The Zone. A play-and-pretend site, just for fun. 🎈</p></footer>
+<footer class="site-footer"><img src="assets/zone-logo.webp" alt="The Zone hand-drawn logo" class="footer-logo"><p class="footer-tag">Child Care &amp; Daycare</p><div class="footer-links"><a href="index.html">Home</a><a href="teacher.html">Principal</a><a href="enroll.html">Enroll</a><a href="shop.html">Shop</a><a href="staff-portal.html">Staff Login</a><a href="teacher-applications.html">Teacher application</a><a href="inbox.html">Inbox</a></div><p class="footer-copy">© 2026 The Zone.</p></footer>
 <script src="script.js"></script>
+<script src="inbox.js"></script>
 </body></html>
