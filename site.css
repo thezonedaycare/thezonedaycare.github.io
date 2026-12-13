@@ -431,3 +431,17 @@
 .shop-clear { margin-top: 10px; background: none; border: 0; text-decoration: underline; color: #0d4e87; cursor: pointer; font: inherit; }
 @media (max-width: 700px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .shop-grid { grid-template-columns: 1fr; } .shop-print-left { left: 1%; } .shop-print-right { right: 1%; } }
+
+/* ---------- pretend staff badge login ---------- */
+.zone-login-section { max-width: 760px; }
+.zone-login-card { max-width: 480px; margin: 0 auto; padding: 30px; text-align: center; background: #fff; border: 3px solid #dbe7ef; border-top: 8px solid var(--sky); border-radius: var(--radius); box-shadow: var(--shadow); }
+.zone-login-badge { margin-bottom: 16px; }
+.zone-login-mark { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 14px; background: #e8f5e9; border: 3px dashed var(--green); border-radius: 50%; font-size: 2rem; }
+.zone-login-card h2 { margin: 6px 0 8px; font-size: 1.7rem; }
+.zone-login-copy { color: var(--ink-soft); margin: 0 auto 20px; max-width: 390px; }
+.zone-login-form { display: grid; gap: 14px; text-align: left; }
+.zone-login-form .field input { box-sizing: border-box; }
+.zone-login-submit { width: 100%; margin-top: 4px; }
+.zone-dashboard { display: none; }
+.zone-dashboard.show { display: block; }
+.zone-login-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
