@@ -1,36 +1,25 @@
 // Kaleidoscope Of Learning — shared site behaviors
 (function () {
-  // small nav (mobile)
-  var menuBtn = document.getElementById('menuBtn');
-  var nav = document.getElementById('nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') nav.classList.remove('open');
-    });
-  }
-
-  // big "all pages" menu
-  var bigBtn = document.getElementById('bigMenuBtn');
-  var bigMenu = document.getElementById('bigMenu');
-  var bigClose = document.getElementById('bigMenuClose');
-  function setBig(open) {
-    if (!bigMenu) return;
-    bigMenu.classList.toggle('open', open);
-    bigMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  // slide-in drawer menu (☰ Menu button and mobile hamburger)
+  var drawer = document.getElementById('drawer');
+  var drawerClose = document.getElementById('drawerClose');
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     document.body.style.overflow = open ? 'hidden' : '';
   }
-  if (bigBtn) bigBtn.addEventListener('click', function () { setBig(true); });
-  if (bigClose) bigClose.addEventListener('click', function () { setBig(false); });
-  if (bigMenu) {
-    bigMenu.addEventListener('click', function (e) {
-      if (e.target === bigMenu || e.target.tagName === 'A') setBig(false);
+  ['bigMenuBtn', 'menuBtn'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function () { setDrawer(true); });
+  });
+  if (drawerClose) drawerClose.addEventListener('click', function () { setDrawer(false); });
+  if (drawer) {
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer || e.target.closest('a')) setDrawer(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setBig(false);
+      if (e.key === 'Escape') setDrawer(false);
     });
   }
 

@@ -326,3 +326,44 @@ main {
   .hero { padding-top: 48px; }
   .section { padding: 44px 16px; }
 }
+
+/* ---------- slide-in drawer menu (navy panel, hand-drawn type) ---------- */
+.drawer { position: fixed; inset: 0; z-index: 120; visibility: hidden; }
+.drawer.open { visibility: visible; }
+.drawer::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(6, 33, 52, 0.6); opacity: 0; transition: opacity 0.25s;
+}
+.drawer.open::before { opacity: 1; }
+.drawer-panel {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: min(320px, 85vw); background: var(--navy);
+  border-right: 4px solid var(--navy-soft);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+  transform: translateX(-105%); transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+.drawer.open .drawer-panel { transform: none; }
+.drawer-close {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+  border-radius: 50%; border: 2px solid var(--navy-soft);
+  background: var(--sky); color: var(--sun); font-size: 1.4rem; cursor: pointer; line-height: 1;
+}
+.drawer-brand {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  padding: 18px 18px 14px;
+}
+.drawer-brand img { height: 42px; width: auto; }
+.drawer-brand span { font-family: "Chelsea Market", cursive; color: var(--sun); font-size: 1.15rem; }
+.drawer-nav { display: flex; flex-direction: column; margin-top: 6px; }
+.drawer-nav a {
+  display: flex; justify-content: space-between; align-items: center;
+  text-decoration: none; color: #ffffff;
+  font-family: "Chelsea Market", cursive; font-size: 1.15rem;
+  padding: 15px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.15s;
+}
+.drawer-nav a .plus { color: #9fc3dd; font-family: Arial, Helvetica, sans-serif; font-weight: bold; }
+.drawer-nav a:hover { background: rgba(45, 155, 240, 0.25); }
+.drawer-nav a.active { background: var(--sky); color: #ffffff; }
+.drawer-nav a.active .plus { color: #ffffff; }
