@@ -5,6 +5,13 @@
   const status = document.getElementById('cart-status');
   const items = document.getElementById('cart-items');
   const clear = document.getElementById('cart-clear');
+  const buy = document.createElement('button');
+  buy.className = 'shop-clear';
+  buy.id = 'cart-buy';
+  buy.type = 'button';
+  buy.textContent = 'Pretend buy';
+  buy.disabled = true;
+  panel.append(buy);
 
   function render(message) {
     const total = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
@@ -16,6 +23,7 @@
       return item;
     }));
     clear.hidden = total === 0;
+    buy.disabled = total === 0;
   }
 
   document.querySelectorAll('[data-shirt]').forEach((button) => {
@@ -32,5 +40,11 @@
     cart.clear();
     panel.querySelector('summary').focus();
     render('Your pretend cart is empty.');
+  });
+  buy.addEventListener('click', () => {
+    if (!cart.size) return;
+    cart.clear();
+    panel.open = true;
+    render('Thank you for shopping with us! This is just a fake, no card info needed.');
   });
 })();
